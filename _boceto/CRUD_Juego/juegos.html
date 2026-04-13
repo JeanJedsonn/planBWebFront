@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Juegos | Panel de Gestión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <!-- ... (Brand and nav items) ... -->
+        <div class="brand">
+            <div class="brand-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <span class="brand-text">GestVentas</span>
+        </div>
+        <div class="nav-links">
+            <a href="../index.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path></svg>
+                Dashboard
+            </a>
+            <a href="#" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"></path></svg>
+                Facturas
+            </a>
+            <a href="../CRUD_Cliente/clientes.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"></path></svg>
+                Clientes
+            </a>
+            <a href="../CRUD_Correo/correos.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><path d="M22 6l-10 7L2 6"></path></svg>
+                Correos
+            </a>
+            <a href="../CRUD_CuentJuego/cuentas.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                Cuenta Juegos
+            </a>
+            <a href="juegos.html" class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M12 12h.01M17 12h.01M7 12h.01"></path></svg>
+                Catálogo de Juegos
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="page-header">
+            <div class="page-title">
+                <div class="page-breadcrumbs">
+                    <span class="active">Catálogo</span>
+                </div>
+                <h1>Registro Único de Juegos</h1>
+                <p style="color: var(--text-muted); font-size: 14px; margin-top: 8px;">Directorio global de títulos. Utilizado para validación en Cuentas y Facturas.</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-primary" onclick="window.location.href='form_juego.html'">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M12 12h.01M17 12h.01M7 12h.01"></path></svg>
+                    Añadir Título Base
+                </button>
+            </div>
+        </header>
+
+        <!-- Filtros y Búsqueda -->
+        <div class="filters-container" style="display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap;">
+            <div class="search-box" style="flex: 1; min-width: 250px; position: relative;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted);"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+                <input type="text" class="form-input" placeholder="Buscar por título exacto o ID..." style="padding-left: 42px; width: 100%;">
+            </div>
+            <button class="btn btn-secondary" style="padding: 12px 16px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+                Filtrar o Buscar
+            </button>
+        </div>
+
+        <!-- Layout Gráfico tipo GRID en lugar de Tabla pura para los Juegos -->
+        <div class="dashboard-grid" style="gap: 24px;">
+            
+            <!-- Juego Card 1 -->
+            <div class="juego-card" style="max-width: none; min-width: 0; width: 100%; grid-column: span 3;" onclick="window.location.href='read_juego.html'">
+                <div class="juego-cover" style="height: 140px; background: linear-gradient(135deg, #2a2d3e 0%, #161821 100%);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                </div>
+                <div class="juego-info">
+                    <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 4px;">ID #01</div>
+                    <div class="juego-title" style="font-size: 16px;">Elden Ring</div>
+                    <div style="display: flex; gap: 8px; margin-top: 12px;">
+                        <span class="badge" style="background: rgba(99, 102, 241, 0.1); color: var(--accent-primary); border: 1px solid rgba(99, 102, 241, 0.2);">12 Cuentas</span>
+                        <span class="badge badge-active">45 Ventas</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Juego Card 2 -->
+            <div class="juego-card" style="max-width: none; min-width: 0; width: 100%; grid-column: span 3;" onclick="window.location.href='read_juego.html'">
+                <div class="juego-cover" style="height: 140px; background: linear-gradient(135deg, #4f46e5 0%, #161821 100%);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                </div>
+                <div class="juego-info">
+                    <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 4px;">ID #02</div>
+                    <div class="juego-title" style="font-size: 16px;">FC 24 Standard</div>
+                    <div style="display: flex; gap: 8px; margin-top: 12px;">
+                        <span class="badge" style="background: rgba(99, 102, 241, 0.1); color: var(--accent-primary); border: 1px solid rgba(99, 102, 241, 0.2);">28 Cuentas</span>
+                        <span class="badge badge-active">105 Ventas</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Juego Card 3 -->
+            <div class="juego-card" style="max-width: none; min-width: 0; width: 100%; grid-column: span 3;" onclick="window.location.href='read_juego.html'">
+                <div class="juego-cover" style="height: 140px; background: linear-gradient(135deg, #059669 0%, #161821 100%);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><path d="M14.31 8l5.74 9.94M9.69 8h11.48M7.38 12l5.74-9.94M9.69 16L3.95 6.06M14.31 16H2.83M16.62 12l-5.74 9.94"></path></svg>
+                </div>
+                <div class="juego-info">
+                    <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 4px;">ID #03</div>
+                    <div class="juego-title" style="font-size: 16px;">Helldivers 2</div>
+                    <div style="display: flex; gap: 8px; margin-top: 12px;">
+                        <span class="badge" style="background: rgba(99, 102, 241, 0.1); color: var(--accent-primary); border: 1px solid rgba(99, 102, 241, 0.2);">5 Cuentas</span>
+                        <span class="badge badge-active">14 Ventas</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Juego Card 4 -->
+            <div class="juego-card" style="max-width: none; min-width: 0; width: 100%; grid-column: span 3;" onclick="window.location.href='read_juego.html'">
+                <div class="juego-cover" style="height: 140px; background: linear-gradient(135deg, #b91c1c 0%, #161821 100%);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <div class="juego-info">
+                    <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 4px;">ID #04</div>
+                    <div class="juego-title" style="font-size: 16px;">Spider-Man 2</div>
+                    <div style="display: flex; gap: 8px; margin-top: 12px;">
+                        <span class="badge" style="background: rgba(99, 102, 241, 0.1); color: var(--accent-primary); border: 1px solid rgba(99, 102, 241, 0.2);">2 Cuentas</span>
+                        <span class="badge badge-active">11 Ventas</span>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        <div style="padding: 16px 24px; margin-top: 16px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 13px; color: var(--text-muted);">Mostrando 4 de 1.849 juegos almacenados en la base de datos</span>
+            <div style="display: flex; gap: 8px;">
+                <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 13px;" disabled>Anterior</button>
+                <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 13px;">Siguiente</button>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

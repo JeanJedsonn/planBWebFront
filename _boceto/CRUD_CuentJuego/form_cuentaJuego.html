@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear/Editar CuentaJuego | Panel de Gestión</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <!-- ... (Brand and nav items) ... -->
+        <div class="brand">
+            <div class="brand-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <span class="brand-text">GestVentas</span>
+        </div>
+        <div class="nav-links">
+            <a href="../index.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path></svg>
+                Dashboard
+            </a>
+            <a href="#" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"></path></svg>
+                Facturas
+            </a>
+            <a href="#" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"></path></svg>
+                Clientes
+            </a>
+            <a href="#" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><path d="M22 6l-10 7L2 6"></path></svg>
+                Correos
+            </a>
+            <a href="cuentas.html" class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                Cuenta Juegos
+            </a>
+            <a href="#" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M12 12h.01M17 12h.01M7 12h.01"></path></svg>
+                Juegos
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="page-header">
+            <div class="page-title">
+                <div class="page-breadcrumbs">
+                    <a href="cuentas.html" style="color: inherit; text-decoration: none;">Cuenta Juegos</a> / <span class="active">Nueva Cuenta</span>
+                </div>
+                <h1>Registrar CuentaJuego</h1>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary" onclick="window.history.back()">Cancelar</button>
+                <button class="btn btn-primary" onclick="alert('Cuenta guardada')">Guardar Cuenta</button>
+            </div>
+        </header>
+
+        <form action="#" method="POST" class="dashboard-grid">
+            
+            <!-- Left Column: Formulario principal -->
+            <div class="col-span-8" style="display: flex; flex-direction: column; gap: 24px;">
+                
+                <!-- Sección: Configuración Base y Correo -->
+                <div class="card">
+                    <h2 class="card-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        Datos de la Cuenta
+                    </h2>
+                    
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label class="form-label" style="display: flex; justify-content: space-between;">
+                                Correo Matriz Asociado (Ref) *
+                                <a href="#" style="color: var(--accent-primary); text-decoration: none; font-size: 12px; font-weight: 600;">+ Registrar Nuevo Correo</a>
+                            </label>
+                            <div style="display: flex; gap: 12px; align-items: center;">
+                                <select class="form-select" required>
+                                    <option value="">Seleccione un correo registrado...</option>
+                                    <option value="102">pablitogamer99@outlook.com</option>
+                                    <option value="103">juegos.ventas02@gmail.com</option>
+                                    <option value="104">xboxmaster@hotmail.com</option>
+                                </select>
+                            </div>
+                            <span class="form-hint">Una CuentaJuego no puede existir sin estar ligada a un registro de Correo en la base de datos.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Nickname (ID Público)</label>
+                            <input type="text" class="form-input" placeholder="Ej. PablitoGamer99">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Clave de la Cuenta *</label>
+                            <input type="text" class="form-input" placeholder="Clave de acceso a la cuenta" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Fecha de Cumpleaños</label>
+                            <input type="date" class="form-input">
+                            <span class="form-hint">Fecha registrada en el perfil de la consola.</span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Saldo de Wallet</label>
+                            <div style="position: relative;">
+                                <span style="position: absolute; left: 14px; top: 12px; color: var(--text-muted);">$</span>
+                                <input type="number" step="0.01" class="form-input" placeholder="0.00" style="padding-left: 32px;">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label class="form-label">Fecha Programada de Desactivación</label>
+                            <input type="datetime-local" class="form-input" style="width: auto;">
+                            <span class="form-hint">Dejar en blanco si la cuenta es permanente o no tiene expiración.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección: Seguridad y Dirección -->
+                <div class="card">
+                    <h2 class="card-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        Seguridad y Regionalización
+                    </h2>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Plataforma *</label>
+                            <select class="form-select" required>
+                                <option value="psn">PlayStation Network</option>
+                                <option value="steam">Steam PC</option>
+                                <option value="xbox">Xbox Live</option>
+                                <option value="nintendo">Nintendo Switch</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Región *</label>
+                            <select class="form-select" required>
+                                <option value="us">Estados Unidos (US)</option>
+                                <option value="es">España (ES)</option>
+                                <option value="ar">Argentina (AR)</option>
+                                <option value="tr">Turquía (TR)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Semilla (Palabras de recuperación)</label>
+                            <textarea class="form-input" rows="2" placeholder="Ej. alpha zero tango bravo..." style="resize: vertical;"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Códigos 2FA de Repuesto</label>
+                            <textarea class="form-input" rows="2" placeholder="Un código por línea o separados por comas" style="resize: vertical;"></textarea>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border-color);">
+                        <label class="form-label" style="display: block; margin-bottom: 16px;">Dirección de Facturación (Opcional)</label>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">País de Dirección</label>
+                                <input type="text" class="form-input" placeholder="Ej. Estados Unidos">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Estado / Ciudad</label>
+                                <input type="text" class="form-input" placeholder="Ej. Florida, Miami">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Código Postal</label>
+                                <input type="text" class="form-input" placeholder="Ej. 33101">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Calle / Dirección línea 1</label>
+                                <input type="text" class="form-input" placeholder="Ej. 123 NW 1st Ave">
+                            </div>
+                            <div class="form-group full-width">
+                                <span class="form-hint" style="color: var(--accent-warning);">Nota: Esta información se guardará en la base de datos como un objeto consolidado (JSON) en el campo "direccion".</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Asignación de Juegos -->
+            <div class="col-span-4" style="display: flex; flex-direction: column; gap: 24px;">
+                <div class="card" style="flex: 1; border-top: 4px solid var(--accent-success);">
+                    <h2 class="card-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M12 12h.01M17 12h.01M7 12h.01"></path></svg>
+                        Catálogo de Juegos
+                    </h2>
+                    <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">Selecciona los juegos digitales (Títulos) que están comprados/vinculados en esta cuenta. Este campo se guardará como un arreglo (Array).</p>
+                    
+                    <div class="search-box" style="position: relative; margin-bottom: 16px;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted);"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+                        <input type="text" class="form-input" placeholder="Buscar juego..." style="padding-left: 36px; padding-top: 8px; padding-bottom: 8px;">
+                    </div>
+
+                    <!-- Lista seleccionable estilo Checkboxes visuales -->
+                    <div style="display: flex; flex-direction: column; gap: 8px; max-height: 480px; overflow-y: auto; padding-right: 8px;" class="custom-scroll">
+                        
+                        <label style="display: flex; align-items: center; gap: 12px; padding: 12px; background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: var(--radius-sm); cursor: pointer; transition: all 0.2s;">
+                            <input type="checkbox" name="juegos[]" value="Elden Ring" checked style="width: 16px; height: 16px; accent-color: var(--accent-primary);">
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: 500; color: var(--text-primary);">Elden Ring</div>
+                                <div style="font-size: 11px; color: var(--text-muted);">Acción / RPG</div>
+                            </div>
+                        </label>
+                        
+                        <label style="display: flex; align-items: center; gap: 12px; padding: 12px; background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: var(--radius-sm); cursor: pointer; transition: all 0.2s;">
+                            <input type="checkbox" name="juegos[]" value="FC 24" checked style="width: 16px; height: 16px; accent-color: var(--accent-primary);">
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: 500; color: var(--text-primary);">FC 24 Standard</div>
+                                <div style="font-size: 11px; color: var(--text-muted);">Deportes</div>
+                            </div>
+                        </label>
+
+                        <label style="display: flex; align-items: center; gap: 12px; padding: 12px; background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: var(--radius-sm); cursor: pointer; transition: all 0.2s;">
+                            <input type="checkbox" name="juegos[]" value="Helldivers 2" style="width: 16px; height: 16px; accent-color: var(--accent-primary);">
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: 500; color: var(--text-primary);">Helldivers 2</div>
+                                <div style="font-size: 11px; color: var(--text-muted);">Acción / Shooter</div>
+                            </div>
+                        </label>
+
+                        <label style="display: flex; align-items: center; gap: 12px; padding: 12px; background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: var(--radius-sm); cursor: pointer; transition: all 0.2s;">
+                            <input type="checkbox" name="juegos[]" value="Spider-Man 2" style="width: 16px; height: 16px; accent-color: var(--accent-primary);">
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: 500; color: var(--text-primary);">Spider-Man 2</div>
+                                <div style="font-size: 11px; color: var(--text-muted);">Aventura</div>
+                            </div>
+                        </label>
+                        
+                        <label style="display: flex; align-items: center; gap: 12px; padding: 12px; background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: var(--radius-sm); cursor: pointer; transition: all 0.2s;">
+                            <input type="checkbox" name="juegos[]" value="God of War Ragnarok" style="width: 16px; height: 16px; accent-color: var(--accent-primary);">
+                            <div style="flex: 1;">
+                                <div style="font-size: 14px; font-weight: 500; color: var(--text-primary);">God of War Ragnarok</div>
+                                <div style="font-size: 11px; color: var(--text-muted);">Acción / Aventura</div>
+                            </div>
+                        </label>
+                        
+                    </div>
+                    
+                    <button type="button" class="btn btn-secondary" style="width: 100%; justify-content: center; margin-top: 16px; padding: 8px;">
+                        Ver Catálogo Completo
+                    </button>
+                    
+                </div>
+            </div>
+
+        </form>
+    </main>
+</body>
+</html>

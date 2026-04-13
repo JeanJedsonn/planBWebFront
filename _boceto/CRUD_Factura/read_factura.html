@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recibo Comercial | Panel de Gestión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Specific classes for receipt layout */
+        .receipt-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            color: #111827;
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            font-family: 'Inter', sans-serif;
+        }
+        .receipt-header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 24px;
+            margin-bottom: 24px;
+        }
+        .receipt-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #111827;
+            margin: 0;
+            letter-spacing: -0.5px;
+        }
+        .receipt-meta {
+            text-align: right;
+            color: #6b7280;
+            font-size: 14px;
+        }
+        .receipt-section {
+            margin-bottom: 32px;
+        }
+        .receipt-section-title {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #6b7280;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+        .receipt-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .receipt-box {
+            background: #f9fafb;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid #e5e7eb;
+        }
+        .receipt-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+        .receipt-table th {
+            text-align: left;
+            padding: 12px;
+            background: #f3f4f6;
+            color: #374151;
+            font-weight: 600;
+            font-size: 13px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        .receipt-table td {
+            padding: 16px 12px;
+            border-bottom: 1px solid #e5e7eb;
+            color: #1f2937;
+            font-size: 15px;
+        }
+        .receipt-totals {
+            margin-top: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+        .receipt-total-row {
+            display: flex;
+            justify-content: space-between;
+            width: 300px;
+            font-size: 14px;
+            color: #4b5563;
+        }
+        .receipt-total-row.grand-total {
+            font-size: 20px;
+            font-weight: 700;
+            color: #111827;
+            border-top: 2px solid #111827;
+            padding-top: 12px;
+            margin-top: 4px;
+        }
+        .sensitive-data-box {
+            background: #fee2e2;
+            border: 1px dashed #ef4444;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            margin-top: 24px;
+        }
+        /* Override dark mode for print container specifically */
+        @media print {
+            body { background: white; }
+            .sidebar, .page-header, .header-actions { display: none !important; }
+            .main-content { margin-left: 0; padding: 0; }
+            .receipt-container { box-shadow: none; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <!-- ... (Brand and nav items) ... -->
+        <div class="brand">
+            <div class="brand-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <span class="brand-text">GestVentas</span>
+        </div>
+        <div class="nav-links">
+            <a href="../index.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path></svg>
+                Dashboard
+            </a>
+            <a href="facturas.html" class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"></path></svg>
+                Facturas
+            </a>
+            <a href="../CRUD_Cliente/clientes.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"></path></svg>
+                Clientes
+            </a>
+            <a href="../CRUD_Correo/correos.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><path d="M22 6l-10 7L2 6"></path></svg>
+                Correos
+            </a>
+            <a href="../CRUD_CuentJuego/cuentas.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                Cuenta Juegos
+            </a>
+            <a href="../CRUD_Juego/juegos.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M12 12h.01M17 12h.01M7 12h.01"></path></svg>
+                Juegos
+            </a>
+            <a href="../CRUD_Opciones/opciones.html" class="nav-item" style="margin-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.6.8.96 1.5 1h.1a2 2 0 012 2 2 2 0 01-2 2h-.1c-.7 0-1.24.4-1.5 1z"></path></svg>
+                Opciones Globales
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="page-header">
+            <div class="page-title">
+                <div class="page-breadcrumbs">
+                    <a href="facturas.html" style="color: inherit; text-decoration: none;">Directorio Histórico</a> / <span class="active">Recibo #1042</span>
+                </div>
+                <h1>Detalles de Operación</h1>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary" onclick="window.print()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                    Imprimir o PDF
+                </button>
+                <button class="btn btn-primary" onclick="window.location.href='form_factura.html'">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                    Editar Factura
+                </button>
+            </div>
+        </header>
+
+        <!-- Receipt Layout (Light theme container) -->
+        <div class="receipt-container">
+            
+            <div class="receipt-header">
+                <div>
+                    <h2 class="receipt-title">FACTURA COMERCIAL</h2>
+                    <div style="color: #6b7280; font-size: 14px; margin-top: 8px; font-weight: 500;">
+                        Tienda GestVentas Digitales
+                    </div>
+                </div>
+                <div class="receipt-meta">
+                    <div style="font-size: 20px; font-weight: 700; color: #111827; margin-bottom: 4px;">Nº DOC: #1042</div>
+                    <div>Fecha de Emisión: 12 Ago 2024, 14:35</div>
+                    <div>Estado: <span style="color: #059669; font-weight: 600;">Completado / Pagado</span></div>
+                </div>
+            </div>
+
+            <div class="receipt-grid receipt-section">
+                <!-- Cliente Info -->
+                <div class="receipt-box">
+                    <div class="receipt-section-title">Facturado a (Cliente)</div>
+                    <div style="font-size: 16px; font-weight: 600; color: #111827; margin-bottom: 4px;">Carlos Fernández</div>
+                    <div style="color: #4b5563; font-size: 14px;">Identificador de Sistema: #001</div>
+                    <div style="color: #4b5563; font-size: 14px;">Medio de Contacto: WhatsApp (+58 412 1234567)</div>
+                    <div style="color: #4b5563; font-size: 14px;">Correo: carlosf.12@gmail.com</div>
+                </div>
+
+                <!-- Detalles Logísticos Admins -->
+                <div class="receipt-box" style="background: #eff6ff; border-color: #bfdbfe;">
+                    <div class="receipt-section-title" style="color: #1e40af;">Administración (Interno)</div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="color: #3b82f6; font-size: 14px;">Costo de Compra Original:</span>
+                        <span style="color: #1e3a8a; font-weight: 600;">$ 8.50</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="color: #3b82f6; font-size: 14px;">Precio de Venta al Cliente:</span>
+                        <span style="color: #1e3a8a; font-weight: 600;">$ 25.00</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; border-top: 1px solid #bfdbfe; padding-top: 8px;">
+                        <span style="color: #1e40af; font-weight: 600; font-size: 14px;">Beneficio (Margen Neto):</span>
+                        <span style="color: #059669; font-weight: 700;">+ $ 16.50</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabla de Productos Entregados -->
+            <div class="receipt-section">
+                <div class="receipt-section-title">Detalle de Producto y Categorización</div>
+                <table class="receipt-table">
+                    <thead>
+                        <tr>
+                            <th>Título Relacionado</th>
+                            <th>Plataforma</th>
+                            <th>Tipo (Formato)</th>
+                            <th style="text-align: right;">Precio de Venta</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <strong>Elden Ring</strong>
+                                <div style="font-size: 12px; color: #6b7280; margin-top: 4px;">*Incluido en Array Histórico*</div>
+                            </td>
+                            <td>PlayStation Network</td>
+                            <td>
+                                <span style="background: #e0e7ff; color: #4338ca; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600;">Primaria</span>
+                            </td>
+                            <td style="text-align: right; font-weight: 600;">$ 25.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="receipt-totals">
+                    <div class="receipt-total-row">
+                        <span>Subtotal:</span>
+                        <span>$ 25.00</span>
+                    </div>
+                    <div class="receipt-total-row">
+                        <span>Cargos e Impuestos:</span>
+                        <span>$ 0.00</span>
+                    </div>
+                    <div class="receipt-total-row grand-total">
+                        <span>Total Pagado:</span>
+                        <span>$ 25.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Entrega de Acceso (Campos Históricos) -->
+            <div class="sensitive-data-box">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <div class="receipt-section-title" style="color: #b91c1c; margin: 0;">Credenciales de Entrega (Snapshot Histórico)</div>
+                    <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 12px; background: white; color: #ef4444; border-color: #fca5a5;" onclick="copyAccessData(event, 'pablitogamer12@outlook.com', 'Clave*Temporal99')">Copiar Entrega</button>
+                </div>
+                <p style="font-size: 13px; color: #7f1d1d; margin-bottom: 12px;">
+                    Estos datos `correo` y `clave` representan una copia estática del momento en que se generó la venta. Los cambios actuales en la tabla `CuentaJuegos` no modificarán estos datos históricos.
+                </p>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div>
+                        <span style="display: block; font-size: 12px; color: #991b1b; font-weight: 600; margin-bottom: 4px;">Correo Facilitado:</span>
+                        <div style="font-family: monospace; font-size: 16px; color: #450a0a; background: #fef2f2; padding: 10px; border: 1px solid #fecaca; border-radius: 4px;">pablitogamer12@outlook.com</div>
+                    </div>
+                    <div>
+                        <span style="display: block; font-size: 12px; color: #991b1b; font-weight: 600; margin-bottom: 4px;">Clave Facilitada:</span>
+                        <div style="font-family: monospace; font-size: 16px; color: #450a0a; background: #fef2f2; padding: 10px; border: 1px solid #fecaca; border-radius: 4px;">Clave*Temporal99</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- UI Feedback Utils -->
+    <div id="copied-msg" class="copied-msg">Copiado al portapapeles</div>
+
+    <script>
+        function copyAccessData(e, correo, clave) {
+            e.stopPropagation();
+            const textToCopy = `Acceso a tu Compra:\nCorreo: "${correo}"\nClave: "${clave}"`;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const msg = document.getElementById('copied-msg');
+                msg.innerText = 'Credenciales de Entrega Copiadas';
+                msg.classList.add('show');
+                setTimeout(() => {
+                    msg.classList.remove('show');
+                    setTimeout(() => msg.innerText = 'Copiado al portapapeles', 300); // reset
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración de Opciones | Panel de Gestión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <!-- ... (Brand and nav items) ... -->
+        <div class="brand">
+            <div class="brand-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <span class="brand-text">GestVentas</span>
+        </div>
+        <div class="nav-links">
+            <a href="../index.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path></svg>
+                Dashboard
+            </a>
+            <a href="#" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"></path></svg>
+                Facturas
+            </a>
+            <a href="../CRUD_Cliente/clientes.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"></path></svg>
+                Clientes
+            </a>
+            <a href="../CRUD_Correo/correos.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><path d="M22 6l-10 7L2 6"></path></svg>
+                Correos
+            </a>
+            <a href="../CRUD_CuentJuego/cuentas.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                Cuenta Juegos
+            </a>
+            <a href="../CRUD_Juego/juegos.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M12 12h.01M17 12h.01M7 12h.01"></path></svg>
+                Juegos
+            </a>
+            <a href="opciones.html" class="nav-item active" style="margin-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.6.8.96 1.5 1h.1a2 2 0 012 2 2 2 0 01-2 2h-.1c-.7 0-1.24.4-1.5 1z"></path></svg>
+                Opciones Globales
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="page-header">
+            <div class="page-title">
+                <div class="page-breadcrumbs">
+                    <span class="active">Configuración General</span>
+                </div>
+                <h1>Desplegables (Opciones)</h1>
+                <p style="color: var(--text-muted); font-size: 14px; margin-top: 8px;">Administra los tipos de cuentas, plataformas y categorías listadas globalmente.</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-primary" onclick="window.location.href='form_opcion.html'">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                    Añadir Categoría/Valor
+                </button>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            
+            <!-- Left Side: Categorías Críticas vinculadas a Factura -->
+            <div class="col-span-8" style="display: flex; flex-direction: column; gap: 32px;">
+                
+                <!-- Tabla: Plataformas -->
+                <div class="card" style="padding: 0; overflow: hidden; border: 1px solid var(--border-color);">
+                    <div style="padding: 16px 24px; border-bottom: 1px solid var(--border-color); background: rgba(255,255,255,0.02); display: flex; justify-content: space-between; align-items: center;">
+                        <h2 style="font-size: 16px; margin: 0; display: flex; gap: 8px; align-items: center;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent-primary);"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle></svg>
+                            Plataformas
+                        </h2>
+                        <span class="badge" style="background: rgba(99, 102, 241, 0.1); color: var(--accent-primary);">Categoría: 'plataforma'</span>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Valor de Referencia (Unique)</th>
+                                    <th>Uso Estimado</th>
+                                    <th style="text-align: right;">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="color: var(--text-muted);">#01</td>
+                                    <td style="font-weight: 500;">PlayStation Network</td>
+                                    <td><span style="font-size: 13px; color: var(--text-muted);">18 Cuentas, 44 Facturas</span></td>
+                                    <td style="text-align: right;">
+                                        <button class="copy-btn" title="Editar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-muted);">#02</td>
+                                    <td style="font-weight: 500;">Steam PC</td>
+                                    <td><span style="font-size: 13px; color: var(--text-muted);">8 Cuentas, 10 Facturas</span></td>
+                                    <td style="text-align: right;">
+                                        <button class="copy-btn" title="Editar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-muted);">#03</td>
+                                    <td style="font-weight: 500;">Xbox Live</td>
+                                    <td><span style="font-size: 13px; color: var(--text-muted);">4 Cuentas, 12 Facturas</span></td>
+                                    <td style="text-align: right;">
+                                        <button class="copy-btn" title="Editar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tabla: Tipo de Venta -->
+                <div class="card" style="padding: 0; overflow: hidden; border: 1px solid var(--border-color);">
+                    <div style="padding: 16px 24px; border-bottom: 1px solid var(--border-color); background: rgba(255,255,255,0.02); display: flex; justify-content: space-between; align-items: center;">
+                        <h2 style="font-size: 16px; margin: 0; display: flex; gap: 8px; align-items: center;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent-success);"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            Tipos de Venta (Formatos Cuentas)
+                        </h2>
+                        <span class="badge" style="background: rgba(16, 185, 129, 0.1); color: var(--accent-success);">Categoría: 'tipo_venta'</span>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Valor de Referencia (Unique)</th>
+                                    <th style="text-align: right;">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="color: var(--text-muted);">#15</td>
+                                    <td style="font-weight: 500;">Primaria (PS4/PS5)</td>
+                                    <td style="text-align: right;">
+                                        <button class="copy-btn" title="Editar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-muted);">#16</td>
+                                    <td style="font-weight: 500;">Secundaria (PS4/PS5)</td>
+                                    <td style="text-align: right;">
+                                        <button class="copy-btn" title="Editar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-muted);">#17</td>
+                                    <td style="font-weight: 500;">Código Key (Steam/Xbox)</td>
+                                    <td style="text-align: right;">
+                                        <button class="copy-btn" title="Editar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-muted);">#18</td>
+                                    <td style="font-weight: 500;">Suscripción Compartida</td>
+                                    <td style="text-align: right;">
+                                        <button class="copy-btn" title="Editar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Side: Explicación de Opciones Globales -->
+            <div class="col-span-4" style="height: fit-content;">
+                <div class="card" style="border-top: 4px solid var(--text-muted);">
+                    <h2 class="card-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        Impacto del Diccionario
+                    </h2>
+                    <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 12px;">
+                        Estos valores actúan como diccionario para alimentar los menús desplegables (`select`) al momento de crear Facturas o registrar Cuentas.
+                    </p>
+                    <div style="background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.2); padding: 12px; border-radius: 6px; font-size: 12px; color: var(--text-secondary);">
+                        <strong style="color: var(--accent-danger);">Peligro:</strong> Borrar un valor que ya ha sido listado en alguna Factura histórica podría causar errores referenciales al intentar leer ese archivo posteriormente si la BDD es estricta con sus restricciones (Foreign Keys).
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generar Factura | Panel de Gestión</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <!-- ... (Brand and nav items) ... -->
+        <div class="brand">
+            <div class="brand-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <span class="brand-text">GestVentas</span>
+        </div>
+        <div class="nav-links">
+            <a href="../index.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path></svg>
+                Dashboard
+            </a>
+            <a href="facturas.html" class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"></path></svg>
+                Facturas
+            </a>
+            <a href="../CRUD_Cliente/clientes.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"></path></svg>
+                Clientes
+            </a>
+            <a href="../CRUD_Correo/correos.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><path d="M22 6l-10 7L2 6"></path></svg>
+                Correos
+            </a>
+            <a href="../CRUD_CuentJuego/cuentas.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                Cuenta Juegos
+            </a>
+            <a href="../CRUD_Juego/juegos.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M12 12h.01M17 12h.01M7 12h.01"></path></svg>
+                Juegos
+            </a>
+            <a href="../CRUD_Opciones/opciones.html" class="nav-item" style="margin-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.6.8.96 1.5 1h.1a2 2 0 012 2 2 2 0 01-2 2h-.1c-.7 0-1.24.4-1.5 1z"></path></svg>
+                Opciones Globales
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="page-header">
+            <div class="page-title">
+                <div class="page-breadcrumbs">
+                    <a href="facturas.html" style="color: inherit; text-decoration: none;">Directorio Financiero</a> / <span class="active">Nueva Factura</span>
+                </div>
+                <h1>Generar Ticket de Venta</h1>
+                <p style="color: var(--text-muted); font-size: 14px; margin-top: 8px;">Este registro capturará una "fotografía" (snapshot) de los datos al momento de la venta.</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary" onclick="window.history.back()">Cancelar</button>
+                <button class="btn btn-primary" onclick="alert('Venta Registrada Exitosamente')">Procesar Venta</button>
+            </div>
+        </header>
+
+        <form action="#" method="POST" class="dashboard-grid">
+            
+            <!-- Columna Izquierda: Cliente y Finanzas -->
+            <div class="col-span-8" style="display: flex; flex-direction: column; gap: 24px;">
+                
+                <!-- Card 1: Cliente Relacionado -->
+                <div class="card" style="border-top: 4px solid var(--accent-primary);">
+                    <h2 class="card-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"></path></svg>
+                        Datos del Comprador
+                    </h2>
+                    
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label class="form-label" style="display: flex; justify-content: space-between;">
+                                Cliente Asociado *
+                                <a href="../CRUD_Cliente/form_cliente.html" style="color: var(--accent-primary); text-decoration: none; font-size: 12px; font-weight: 600;">+ Nuevo Cliente</a>
+                            </label>
+                            <select class="form-select" required>
+                                <option value="">Seleccione o busque un cliente de la BD...</option>
+                                <option value="1">Carlos Fernández (VIP) | WS</option>
+                                <option value="2">Maria Perez "Kika" | IG</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label">Fecha y Hora de Cierre</label>
+                            <input type="datetime-local" class="form-input" style="width: auto;" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Montos y Finanzas -->
+                <div class="card" style="border-top: 4px solid var(--accent-success);">
+                    <h2 class="card-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        Paridad y Márgenes
+                    </h2>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Costo de Producción/Compra *</label>
+                            <div style="position: relative;">
+                                <span style="position: absolute; left: 14px; top: 12px; color: var(--text-muted);">$</span>
+                                <input type="number" step="0.01" class="form-input" placeholder="0.00" style="padding-left: 32px;" required>
+                            </div>
+                            <span class="form-hint">Lo que pagaste por el juego base</span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Precio Cobrado al Cliente *</label>
+                            <div style="position: relative;">
+                                <span style="position: absolute; left: 14px; top: 12px; color: var(--accent-success); font-weight: 600;">$</span>
+                                <input type="number" step="0.01" class="form-input" placeholder="0.00" style="padding-left: 32px; font-weight: 600;" required>
+                            </div>
+                            <span class="form-hint">Ingreso bruto de venta</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Columna Derecha: Producto Vendido -->
+            <div class="col-span-4" style="display: flex; flex-direction: column; gap: 24px;">
+                
+                <!-- Card 3: Detalles de Entrega/Histórico -->
+                <div class="card">
+                    <h2 class="card-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                        Producto o Membresía Adquirida
+                    </h2>
+
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label class="form-label">Título del Juego (Principal) *</label>
+                            <select class="form-select" required>
+                                <option value="">Catálogo de Juegos BD...</option>
+                                <option value="Elden Ring">Elden Ring</option>
+                                <option value="FC 24 Standard">FC 24 Standard</option>
+                            </select>
+                        </div>
+
+                        <!-- Obtenidos de la tabla `Opciones` -->
+                        <div class="form-group">
+                            <label class="form-label">Plataforma</label>
+                            <select class="form-select" required>
+                                <option value="PlayStation Network">PlayStation Network</option>
+                                <option value="Steam PC">Steam PC</option>
+                                <option value="Xbox Live">Xbox Live</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Tipo (Formato de Ventas)</label>
+                            <select class="form-select" required>
+                                <option value="Primaria">Primaria</option>
+                                <option value="Secundaria">Secundaria</option>
+                                <option value="Código Key">Código Key</option>
+                            </select>
+                        </div>
+
+                        <!-- Copia de la Cta (Histórico C. y Clv.) -->
+                        <div class="form-group full-width" style="margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--border-color);">
+                            <label class="form-label" style="color: var(--accent-warning);">
+                                Snapshot de Entrega (Se guardará como Histórico inmutable)
+                            </label>
+                            <div style="display: flex; gap: 12px; margin-top: 8px;">
+                                <input type="text" class="form-input" placeholder="Correo de acceso entregado" style="flex: 1;" required>
+                                <input type="text" class="form-input" placeholder="Clave entregada" style="flex: 1;" required>
+                            </div>
+                        </div>
+
+                        <!-- Array Extra -->
+                        <div class="form-group full-width">
+                            <label class="form-label">Otros 'Juegos_Comprados' Incluidos (Opcional)</label>
+                            <input type="text" class="form-input" placeholder="Ej. FIFA 23, GTA V (Separados por coma)">
+                            <span class="form-hint">Si la cuenta entregada posee múltiples juegos, detállalos aquí para que se guarden como Array (juegos[]).</span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </form>
+    </main>
+
+</body>
+</html>

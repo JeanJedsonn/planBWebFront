@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuentas Registradas | Panel de Gestión</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <span class="brand-text">GestVentas</span>
+        </div>
+        <div class="nav-links">
+            <a href="../index.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path></svg>
+                Dashboard
+            </a>
+            <a href="#" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"></path></svg>
+                Facturas
+            </a>
+            <a href="#" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"></path></svg>
+                Clientes
+            </a>
+            <a href="#" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><path d="M22 6l-10 7L2 6"></path></svg>
+                Correos
+            </a>
+            <a href="cuentas.html" class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                Cuenta Juegos
+            </a>
+            <a href="#" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M12 12h.01M17 12h.01M7 12h.01"></path></svg>
+                Juegos
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="page-header">
+            <div class="page-title">
+                <div class="page-breadcrumbs">
+                    <span class="active">Cuenta Juegos</span>
+                </div>
+                <h1>Cuentas Registradas</h1>
+                <p style="color: var(--text-muted); font-size: 14px; margin-top: 8px;">Vista resumen del catálogo de cuentas, plataformas y dependencias.</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-primary" onclick="window.location.href='#'">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                    Añadir Cuenta
+                </button>
+            </div>
+        </header>
+
+        <!-- Filtros y Búsqueda -->
+        <div class="filters-container" style="display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap;">
+            <div class="search-box" style="flex: 1; min-width: 250px; position: relative;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted);"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+                <input type="text" class="form-input" placeholder="Buscar por correo, clave, juego o ID..." style="padding-left: 42px; width: 100%;">
+            </div>
+            <select class="form-select" style="min-width: 180px;">
+                <option value="">Todas las plataformas</option>
+                <option value="psn">PlayStation Network</option>
+                <option value="steam">Steam PC</option>
+                <option value="xbox">Xbox Live</option>
+                <option value="nintendo">Nintendo Switch</option>
+            </select>
+            <select class="form-select" style="min-width: 160px;">
+                <option value="">Tipo (Factura)</option>
+                <option value="primaria">Primaria</option>
+                <option value="secundaria">Secundaria</option>
+            </select>
+            <button class="btn btn-secondary" style="padding: 12px 16px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+            </button>
+        </div>
+
+        <!-- Tabla -->
+        <div class="card" style="padding: 0; overflow: hidden; border: 1px solid var(--border-color);">
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Correo Matriz (Ref)</th>
+                            <th>Clave</th>
+                            <th>Códigos 2FA</th>
+                            <th>Plataforma</th>
+                            <th>Juegos Asignados</th>
+                            <th>Tipo (Facturado)</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Fila 1 -->
+                        <tr onclick="window.location.href='read_cuentaJuego.html'">
+                            <td style="font-weight: 500;">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <div style="width: 8px; height: 8px; border-radius: 50%; background-color: var(--accent-success);"></div>
+                                    pablitogamer99@outlook.com
+                                </div>
+                            </td>
+                            <td>
+                                <span class="value-hidden" onclick="copyTextEvent(event, 'Juego*Strong4091')">Juego*Strong4091</span>
+                            </td>
+                            <td>
+                                <span class="value-hidden" onclick="copyTextEvent(event, '2931-4921, 5510-9920')">2931-4921...</span>
+                            </td>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 6px;">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--text-muted);"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle></svg>
+                                    PlayStation
+                                </div>
+                            </td>
+                            <td>
+                                <div class="games-badges-list">
+                                    <span class="game-mini-badge">Elden Ring</span>
+                                    <span class="game-mini-badge">FC 24</span>
+                                    <span class="game-mini-badge">+2</span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge" style="background: rgba(16, 185, 129, 0.1); color: var(--accent-success); border: 1px solid rgba(16, 185, 129, 0.2);">Primaria</span>
+                            </td>
+                            <td>
+                                <button class="copy-btn" title="Ir a Detalle" onclick="window.location.href='read_cuentaJuego.html'; event.stopPropagation();">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <!-- Fila 2 -->
+                        <tr onclick="window.location.href='read_cuentaJuego.html'">
+                            <td style="font-weight: 500;">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <div style="width: 8px; height: 8px; border-radius: 50%; background-color: var(--accent-success);"></div>
+                                    juegos.ventas02@gmail.com
+                                </div>
+                            </td>
+                            <td>
+                                <span class="value-hidden" onclick="copyTextEvent(event, 'Kombat99_!')">Kombat99_!</span>
+                            </td>
+                            <td style="color: var(--text-muted); font-size: 13px;">
+                                - Ninguno -
+                            </td>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 6px;">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--text-muted);"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle></svg>
+                                    Steam (PC)
+                                </div>
+                            </td>
+                            <td>
+                                <div class="games-badges-list">
+                                    <span class="game-mini-badge">Helldivers 2</span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge" style="background: rgba(99, 102, 241, 0.1); color: var(--accent-primary); border: 1px solid rgba(99, 102, 241, 0.2);">Secundaria</span>
+                            </td>
+                            <td>
+                                <button class="copy-btn" title="Ir a Detalle" onclick="window.location.href='read_cuentaJuego.html'; event.stopPropagation();">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <!-- Fila 3 -->
+                        <tr onclick="window.location.href='read_cuentaJuego.html'">
+                            <td style="font-weight: 500;">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <div style="width: 8px; height: 8px; border-radius: 50%; background-color: var(--accent-danger);"></div>
+                                    xboxmaster@hotmail.com
+                                </div>
+                            </td>
+                            <td>
+                                <span class="value-hidden" onclick="copyTextEvent(event, 'Xb0xL1v3!')">Xb0xL1v3!</span>
+                            </td>
+                            <td>
+                                <span class="value-hidden" onclick="copyTextEvent(event, '1294-8832')">1294-8832</span>
+                            </td>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 6px;">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--text-muted);"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/></svg>
+                                    Xbox Live
+                                </div>
+                            </td>
+                            <td>
+                                <div class="games-badges-list">
+                                    <span class="game-mini-badge">Game Pass Ult</span>
+                                    <span class="game-mini-badge">Halo Infinite</span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge" style="background: rgba(16, 185, 129, 0.1); color: var(--accent-success); border: 1px solid rgba(16, 185, 129, 0.2);">Primaria</span>
+                            </td>
+                            <td>
+                                <button class="copy-btn" title="Ir a Detalle" onclick="window.location.href='read_cuentaJuego.html'; event.stopPropagation();">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Paginación -->
+            <div style="padding: 16px 24px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 13px; color: var(--text-muted);">Mostrando 1 a 3 de 24 cuentas registradas</span>
+                <div style="display: flex; gap: 8px;">
+                    <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 13px;" disabled>Anterior</button>
+                    <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 13px;">Siguiente</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- UI Feedback Utils -->
+    <div id="copied-msg" class="copied-msg">Copiado al portapapeles</div>
+
+    <script>
+        function copyTextEvent(e, text) {
+            e.stopPropagation(); // Prevenir que se active el click de la fila
+            navigator.clipboard.writeText(text).then(() => {
+                const msg = document.getElementById('copied-msg');
+                msg.innerText = 'Copiado al portapapeles';
+                msg.classList.add('show');
+                setTimeout(() => {
+                    msg.classList.remove('show');
+                }, 2000);
+            });
+        }
+
+        function copyAccessEvent(e, correo, clave, codigo) {
+            e.stopPropagation(); // Prevenir redirección
+            const textToCopy = `Correo: "${correo}"\nClave: "${clave}"\nCodigo de seguridad: "${codigo}"`;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const msg = document.getElementById('copied-msg');
+                msg.innerText = 'Datos de acceso copiados';
+                msg.classList.add('show');
+                setTimeout(() => {
+                    msg.classList.remove('show');
+                    setTimeout(() => msg.innerText = 'Copiado al portapapeles', 300); // reset
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
